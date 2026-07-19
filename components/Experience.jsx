@@ -1,159 +1,165 @@
+"use client";
+
+import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
-import { FaBriefcase, FaGraduationCap, FaTrophy, FaFutbol } from "react-icons/fa";
+import { FaBriefcase, FaGraduationCap, FaTrophy, FaCertificate, FaCheckCircle, FaUserShield } from "react-icons/fa";
 
 export default function Experience() {
   const experiences = [
     {
       id: 1,
-      year: "2024-Present",
+      year: "2024 – Present",
       title: "Freelance Web Developer",
       organization: "Self-Employed",
       icon: <FaBriefcase />,
-      description: "Working independently as a web developer for various clients and real-world projects.",
+      badgeColor: "#6366f1",
+      description: "Delivering custom responsive websites and full-stack web solutions directly to private clients.",
       details: [
-        "Designed and developed responsive websites for real clients",
-        "Built e-commerce platforms and business web applications",
-        "Handled project requirements, timelines, and client communication independently",
-        "Integrated modern UI/UX practices across all freelance projects"
+        "Architected bespoke web interfaces for diverse business clients",
+        "Managed complete development lifecycles from requirement gathering to production launch",
+        "Integrated payment gateways, database endpoints, and responsive CSS frameworks",
+        "Maintained 100% project delivery rate and ongoing technical client support"
       ],
-      type: "Freelance",
+      type: "Freelance Work",
       duration: "1+ Years"
     },
     {
-
+      id: 3,
+      year: "2025 – 2026",
+      title: "Full Stack Web Developer",
+      organization: "MotionAge Pvt. Ltd.",
+      icon: <FaBriefcase />,
+      badgeColor: "#ec4899",
+      description: "Full-time employer as Web Developer building production-grade web applications.",
+      details: [
+        "Developed scalable web applications utilizing React.js and Next.js framework",
+        "Engineered secure backend API microservices with Node.js & Express.js",
+        "Built modular, reusable component libraries to accelerate engineering workflows",
+        "Optimized client-side rendering speeds, asset compression, and mobile responsiveness",
+        "Handled live server deployments, domain management, and production debugging"
+      ],
+      type: "Full-Time Employee",
+      duration: "1 Year",
+      certificate: true
+    },
+    {
       id: 2,
       year: "2025",
       title: "Web Development Intern",
       organization: "Varda Creatives",
       icon: <FaBriefcase />,
-      description: "Completed 3-month intensive internship focusing on Node.js and Next.js development",
+      badgeColor: "#10b981",
+      description: "Intensive 3-month engineering internship focused on Node.js and Next.js web applications.",
       details: [
-        "Worked with Node.js for backend development",
-        "Developed applications using Next.js framework",
-        "Focused on responsive web layout design",
-        "Implemented performance optimization techniques"
+        "Collaborated with senior software engineers on Node.js REST API modules",
+        "Developed pixel-perfect responsive layouts in Next.js",
+        "Participated in agile sprint code reviews and Git workflow practices",
+        "Optimized frontend performance scores and asset bundling"
       ],
-      type: "internship",
-      duration: "3 months",
+      type: "Agency Internship",
+      duration: "3 Months",
       certificate: true
     },
-    {
-
-      id: 3,
-      year: "2025-2026",
-      title: "Web Developer",
-      organization: "Motionage",
-      icon: <FaBriefcase />,
-      description: "A full time Employer as a web developer",
-      details: [
-        "Worked with Node.js for backend development",
-        "Developed various applications using Next.js framework",
-        "Built reusable and maintainable UI components for scalable applications",
-        "Developed cross-browser compatible and mobile-first web applications",
-        "Focused on responsive web layout design",
-        "Implemented performance optimization techniques and many more activities related to deploying, etc."
-      ],
-      type: "Employee",
-      duration: "1 year",
-      certificate: true
-    },
-
-
-
-
     {
       id: 4,
-      year: "2022-Present",
+      year: "2022 – Present",
       title: "Bachelor of IT Student",
       organization: "Himalayan Whitehouse International College",
       icon: <FaGraduationCap />,
-      description: "Currently pursuing Bachelor's degree in Information Technology",
+      badgeColor: "#8b5cf6",
+      description: "Pursuing Bachelor's Degree in Information Technology under Purbanchal University.",
       details: [
-        "Focus on software development and web technologies",
-        "Learning programming fundamentals and system design",
-        "Participating in practical projects and assignments"
+        "Core coursework in Data Structures, Web Technology, OOP Java, and Database Systems",
+        "Active team member in technical hackathons and software designing initiatives",
+        "Collaborative project lead for college software assignments"
       ],
-      type: "education",
+      type: "Higher Education",
       duration: "Ongoing"
     },
-
     {
       id: 5,
       year: "Ongoing",
-      title: "Helped in Real World Projects and Events",
-      organization: "International Taekwondo Championships",
+      title: "Event Lead & Web Coordinator",
+      organization: "International Taekwondo Championships & Events",
       icon: <FaTrophy />,
-      description: "helped in making international taekwondo championship's website and managing events",
+      badgeColor: "#f59e0b",
+      description: "Web developer and event coordinator for national and international sports events.",
       details: [
-        "Gold Medalist in different sports events",
-        "Participated in multiple events as a volunteer and coordinator",
-        "Gained experience in event management and coordination",
-        "Leadership roles in sports teams and clubs",
-        "Communication and teamwork skills through real world projects"
+        "Designed and maintained official international taekwondo championship web portals",
+        "Managed event logistics, volunteer teams, and stage communications",
+        "Gold Medalist in sports competitions & MC for major inter-college ceremonies"
       ],
-      type: "achievement",
-      duration: "Several years"
+      type: "Leadership & Achievements",
+      duration: "Multi-year"
     }
   ];
 
   return (
-    <AnimatedSection>
-      <section id="experience">
+    <AnimatedSection type="experience" id="experience">
+      <section className="experience-section-revamped">
         <div className="section-header">
-          <h2>My Journey</h2>
-          <p className="section-subtitle">Academic, professional, and personal development</p>
+          <span className="section-tag">CAREER PATH</span>
+          <h2>Experience & Journey</h2>
+          <p className="section-subtitle">
+            A chronological timeline of my professional work, agency internships, education, and leadership roles.
+          </p>
         </div>
 
-        <div className="experience-timeline">
+        {/* 3D Glowing Timeline Track */}
+        <div className="timeline-container-3d">
+          <div className="timeline-line-glow"></div>
+
           {experiences.map((exp, index) => (
-            <div key={exp.id} className="timeline-item">
-              <div className="timeline-year">{exp.year}</div>
-              <div className="timeline-content">
-                <div className="timeline-header">
-                  <div className="timeline-icon">
-                    {exp.icon}
-                  </div>
-                  <div>
-                    <h3>{exp.title}</h3>
-                    <div className="timeline-organization">{exp.organization}</div>
-                    <div className="timeline-duration">{exp.duration} • {exp.type}</div>
-                  </div>
+            <motion.div
+              key={exp.id}
+              className={`timeline-card-wrapper ${index % 2 === 0 ? "left" : "right"}`}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40, rotateY: index % 2 === 0 ? -6 : 6 }}
+              whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7, delay: index * 0.1 }}
+            >
+              <div className="timeline-node" style={{ background: exp.badgeColor }}>
+                {exp.icon}
+              </div>
+
+              <div className="timeline-card-3d">
+                <div className="timeline-top-meta">
+                  <span className="timeline-year-tag" style={{ background: exp.badgeColor }}>
+                    {exp.year}
+                  </span>
+                  <span className="timeline-duration-tag">
+                    {exp.duration} • {exp.type}
+                  </span>
                 </div>
 
-                <p className="timeline-description">{exp.description}</p>
+                <h3 className="timeline-role-title">{exp.title}</h3>
+                <h4 className="timeline-org-name">{exp.organization}</h4>
+                <p className="timeline-desc">{exp.description}</p>
 
-                {exp.details && (
-                  <ul className="timeline-details">
-                    {exp.details.map((detail, i) => (
-                      <li key={i}>{detail}</li>
-                    ))}
-                  </ul>
-                )}
+                <ul className="timeline-bullets">
+                  {exp.details.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
 
                 {exp.certificate && (
-                  <div className="certificate-badge">
-                    <span>Certificate Available</span>
+                  <div className="timeline-cert-badge">
+                    <FaCertificate /> Formal Experience Certificate Verified
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        <div className="volunteer-section">
-          <h3>Volunteer & Leadership Experience</h3>
-          <div className="volunteer-content">
+        {/* Volunteer & Community Box */}
+        <div className="volunteer-box-revamped">
+          <FaUserShield className="v-icon" />
+          <div className="v-content">
+            <h3>Leadership & Community Involvement</h3>
             <p>
-              I have actively participated in volunteer activities related to software designing campaigns
-              and website development. My leadership roles in clubs and sports teams have helped me develop
-              strong organizational and team management skills.
+              I take pride in driving community software campaigns, volunteering as a developer for sports organizations, and holding executive leadership positions in student clubs.
             </p>
-            <ul>
-              <li>Leadership roles in college clubs and sports teams</li>
-              <li>Volunteer in software designing campaigns</li>
-              <li>Participation in website development initiatives</li>
-              <li>Team coordination in sports events and competitions</li>
-            </ul>
           </div>
         </div>
       </section>

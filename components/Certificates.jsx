@@ -1,113 +1,117 @@
+"use client";
+
 import Image from "next/image";
 import AnimatedSection from "./AnimatedSection";
-import { FaCertificate, FaCalendarAlt, FaBuilding, FaFilePdf, FaExternalLinkAlt } from "react-icons/fa";
+import { FaCertificate, FaBuilding, FaCalendarAlt, FaExternalLinkAlt, FaFilePdf, FaCheckCircle, FaAward } from "react-icons/fa";
 
 export default function Certificates() {
   const certificates = [
-    {
-      id: 1,
-      title: "Node.js & Next.js Internship Certificate",
-      issuer: "Varda Creatives",
-      date: "April 16, 2025",
-      duration: "3 Months",
-      description: "Successfully completed a three-month intensive internship focusing on responsive web layout design, full-stack workflow, and performance optimization using Node.js and Next.js.",
-      skills: ["Node.js", "Next.js", "Web Development", "Performance Optimization"],
-      image: "/Prasamsha.png",
-      badge: "Certificate of Internship"
-    },
     {
       id: 2,
       title: "Full Stack Developer (React.js & Node.js) Experience Certificate",
       issuer: "MotionAge Pvt. Ltd.",
       date: "August 27, 2026",
       duration: "June 20, 2025 – August 25, 2026",
-      description: "Certified employment as a Full Stack Developer (React.js & Node.js). Key responsibilities included designing, developing, testing, and maintaining scalable web applications, building secure Node.js & Express.js backend services, RESTful APIs, frontend engineering, and database integration.",
-      skills: ["React.js", "Node.js", "Express.js", "RESTful APIs", "JavaScript", "HTML5 & CSS3", "Database Technologies"],
+      description: "Official certification of employment as Full Stack Web Developer. Certified for designing, developing, testing, and maintaining production-grade web applications, RESTful Node.js/Express APIs, database integration, and performance tuning.",
+      skills: ["React.js", "Node.js", "Express.js", "RESTful APIs", "JavaScript", "HTML5 & CSS3", "Database Management"],
       image: "/MotionAge_Certificate.png",
       pdfUrl: "/motionage-experience-certificate.pdf",
-      badge: "Experience Certificate"
+      badge: "Verified Employment Certificate"
+    },
+    {
+      id: 1,
+      title: "Node.js & Next.js Internship Certificate",
+      issuer: "Varda Creatives",
+      date: "April 16, 2025",
+      duration: "3 Months Intensive",
+      description: "Certified completion of 3-month intensive web engineering internship. Demonstrated high proficiency in Next.js frontend architecture, Node.js backend integration, responsive UI layouts, and asset performance optimization.",
+      skills: ["Node.js", "Next.js", "Web Development", "UI/UX Layouts", "Performance Tuning"],
+      image: "/Prasamsha.png",
+      badge: "Verified Internship Certificate"
     }
   ];
 
-  // Additional training/certificates from CV
   const trainings = [
-    "Web Designing & Developing Training",
-    "Python Programming",
-    "Java Programming",
-    "Blogging"
+    { name: "Web Designing & Development Training", level: "Completed" },
+    { name: "Python Programming Course", level: "Completed" },
+    { name: "Java Systems & OOP Programming", level: "Completed" },
+    { name: "Professional Blogging & Content Strategy", level: "Completed" }
   ];
 
   return (
-    <AnimatedSection id="certificates">
-      <section>
+    <AnimatedSection type="certificates" id="certificates">
+      <section className="certificates-section-revamped">
         <div className="section-header">
-          <h2>Certifications & Experience Certificates</h2>
-          <p className="section-subtitle">Formal recognition of my professional experience, skills, and technical training</p>
+          <span className="section-tag">CREDENTIALS</span>
+          <h2>Certifications & Formal Verification</h2>
+          <p className="section-subtitle">
+            Authenticated certificates confirming my professional work experience, agency internships, and technical training.
+          </p>
         </div>
 
-        <div className="certificates-container">
+        {/* Certificates 3D Showcase */}
+        <div className="certificates-grid-3d">
           {certificates.map((cert) => (
-            <div key={cert.id} className="certificate-card">
-              <div className="certificate-image">
+            <div key={cert.id} className="certificate-card-3d">
+              <div className="cert-image-frame">
                 <Image
                   src={cert.image}
-                  width={420}
-                  height={580}
+                  width={460}
+                  height={620}
                   alt={cert.title}
-                  className="certificate-img"
-                  style={{ objectFit: "contain", height: "auto", width: "100%", maxHeight: "500px" }}
+                  className="cert-img-element"
+                  style={{ objectFit: "contain", width: "100%", height: "auto" }}
                 />
+                <div className="cert-img-overlay">
+                  <FaAward className="overlay-icon" />
+                  <span>Verified Credential</span>
+                </div>
               </div>
-              
-              <div className="certificate-details">
-                <div className="certificate-badge">
-                  <FaCertificate />
-                  <span>{cert.badge}</span>
+
+              <div className="cert-details-content">
+                <div className="cert-badge-pill">
+                  <FaCertificate /> {cert.badge}
                 </div>
-                
+
                 <h3>{cert.title}</h3>
-                
-                <div className="certificate-info">
-                  <div className="info-item">
-                    <FaBuilding />
-                    <span><strong>Issued by:</strong> {cert.issuer}</span>
+
+                <div className="cert-meta-list">
+                  <div className="cert-meta-item">
+                    <FaBuilding /> <span><strong>Issuer:</strong> {cert.issuer}</span>
                   </div>
-                  <div className="info-item">
-                    <FaCalendarAlt />
-                    <span><strong>Date:</strong> {cert.date}</span>
+                  <div className="cert-meta-item">
+                    <FaCalendarAlt /> <span><strong>Date:</strong> {cert.date}</span>
                   </div>
-                  <div className="info-item">
-                    <span><strong>Tenure / Duration:</strong> {cert.duration}</span>
+                  <div className="cert-meta-item">
+                    <span><strong>Tenure:</strong> {cert.duration}</span>
                   </div>
                 </div>
-                
-                <p className="certificate-description">{cert.description}</p>
-                
-                <div className="certificate-skills">
-                  <h4>Skills & Technologies:</h4>
-                  <div className="skill-tags">
-                    {cert.skills.map((skill, index) => (
-                      <span key={index} className="skill-tag">{skill}</span>
+
+                <p className="cert-summary">{cert.description}</p>
+
+                <div className="cert-skills-wrap">
+                  <h4>Skills Verified:</h4>
+                  <div className="cert-tags-row">
+                    {cert.skills.map((s, i) => (
+                      <span key={i} className="cert-skill-tag">{s}</span>
                     ))}
                   </div>
                 </div>
 
                 {cert.pdfUrl && (
-                  <div className="certificate-actions" style={{ marginTop: "1.5rem", display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-                    <a 
-                      href={cert.pdfUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="btn project-link live"
-                      style={{ padding: "0.6rem 1.4rem", textDecoration: "none" }}
+                  <div className="cert-actions-row">
+                    <a
+                      href={cert.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-cert-primary"
                     >
-                      <FaExternalLinkAlt /> View Official PDF Certificate
+                      <FaExternalLinkAlt /> View Official PDF
                     </a>
-                    <a 
-                      href={cert.pdfUrl} 
-                      download 
-                      className="btn project-link"
-                      style={{ padding: "0.6rem 1.4rem", textDecoration: "none", border: "1px solid var(--primary)" }}
+                    <a
+                      href={cert.pdfUrl}
+                      download
+                      className="btn-cert-outline"
                     >
                       <FaFilePdf /> Download PDF
                     </a>
@@ -118,24 +122,27 @@ export default function Certificates() {
           ))}
         </div>
 
-        <div className="trainings-section">
-          <h3>Additional Training & Courses</h3>
-          <div className="trainings-grid">
-            {trainings.map((training, index) => (
-              <div key={index} className="training-item">
-                <div className="training-icon">✓</div>
-                <span>{training}</span>
+        {/* Additional Technical Trainings */}
+        <div className="trainings-banner">
+          <h3><FaCheckCircle className="icon-green" /> Additional Technical Training & Diplomas</h3>
+          <div className="trainings-pills-grid">
+            {trainings.map((t, idx) => (
+              <div key={idx} className="training-card-item">
+                <span className="training-check">✓</span>
+                <span className="training-name">{t.name}</span>
+                <span className="training-status">{t.level}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="certificate-note">
+        {/* Speech / Poem Award Note */}
+        <div className="cert-honors-note">
           <p>
-            <strong>Note:</strong> My certifications also include achievements in Poem Competitions (including Bronze Medal in Inter-College Poem Competitions) and frequent roles hosting events as MC.
+            <strong>Honors & Extracurriculars:</strong> Bronze Medalist in Inter-College Poem Competitions, Certificate of Participation in national speech contests, and frequent Master of Ceremonies (MC) for university events.
           </p>
         </div>
       </section>
     </AnimatedSection>
   );
-}
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { FaMoon, FaSun, FaFileDownload } from "react-icons/fa";
+import { FaMoon, FaSun, FaFileDownload, FaBars, FaTimes } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/dist/ScrollToPlugin";
 
@@ -10,60 +10,47 @@ if (typeof window !== "undefined") {
 }
 
 export default function Navbar() {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark"); // Default to dark for premium high-tech feel
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Handle scroll effect
   useEffect(() => {
+    // Set default dark theme on mount if not specified
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    setTheme(currentTheme);
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 30);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Theme toggle
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";
     setTheme(newTheme);
     document.documentElement.setAttribute("data-theme", newTheme);
   };
 
-  // Ultra-smooth GSAP scroll to section
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
       gsap.to(window, {
-        duration: 1.1,
-        scrollTo: { y: element, offsetY: 70 },
+        duration: 1.0,
+        scrollTo: { y: element, offsetY: 80 },
         ease: "power3.inOut"
       });
-      setMobileMenuOpen(false); // close mobile menu after click
+      setMobileMenuOpen(false);
     }
   };
-
-  // 💧 DROPLET EFFECT on click anywhere
-  useEffect(() => {
-    const createDroplet = (e) => {
-      const droplet = document.createElement("div");
-      droplet.classList.add("droplet");
-      droplet.style.left = `${e.clientX - 4}px`;
-      droplet.style.top = `${e.clientY - 4}px`;
-      document.body.appendChild(droplet);
-      setTimeout(() => droplet.remove(), 1000);
-    };
-
-    window.addEventListener("click", createDroplet);
-    return () => window.removeEventListener("click", createDroplet);
-  }, []);
 
   return (
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="nav-container">
         <div className="nav-logo" onClick={() => scrollToSection("hero")}>
           <span className="logo-text">Prasamsha</span>
-          <span className="logo-sub">Web Developer</span>
+          <span className="logo-sub">Full Stack Developer</span>
         </div>
 
         <div className={`nav-menu ${mobileMenuOpen ? "active" : ""}`}>
@@ -77,7 +64,7 @@ export default function Navbar() {
           </ul>
 
           <div className="nav-actions">
-            <a href="/prasamsha.pdf" download className="cv-download">
+            <a href="/prasamsha.pdf" target="_blank" download className="cv-download">
               <FaFileDownload /> CV
             </a>
             <button onClick={toggleTheme} className="theme-toggle" aria-label="Toggle theme">
@@ -87,13 +74,11 @@ export default function Navbar() {
         </div>
 
         <button
-          className={`mobile-menu-btn ${mobileMenuOpen ? "active" : ""}`}
+          className="mobile-menu-btn"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Menu"
+          aria-label="Toggle Navigation Menu"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          {mobileMenuOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
     </nav>

@@ -8,138 +8,99 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function AnimatedSection({ children, className = "", id = "" }) {
+/**
+ * AnimatedSection: Provides distinct, section-specific animations without repetitive curtain sweeps.
+ * Supported animation types: 'hero', 'about', 'skills', 'projects', 'experience', 'certificates', 'contact'
+ */
+export default function AnimatedSection({ children, className = "", id = "", type = "fadeUp" }) {
   const sectionRef = useRef(null);
-  const curtainLeftRef = useRef(null);
-  const curtainRightRef = useRef(null);
   const contentRef = useRef(null);
 
   useEffect(() => {
     const sectionEl = sectionRef.current;
-    if (!sectionEl) return;
+    const contentEl = contentRef.current;
+    if (!sectionEl || !contentEl) return;
 
     const ctx = gsap.context(() => {
-      // Create master section timeline with ScrollTrigger
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionEl,
-          start: "top 88%",
-          toggleActions: "play none none reverse",
-        },
-      });
+      // Base trigger config
+      const stConfig = {
+        trigger: sectionEl,
+        start: "top 85%",
+        toggleActions: "play none none reverse",
+      };
 
-      // 1. Sleek GSAP Curtain Wipe Effect (Inspired by webxnepal.com high-tech transition)
-      if (curtainLeftRef.current && curtainRightRef.current) {
-        tl.to(
-          curtainLeftRef.current,
-          {
-            scaleX: 0,
-            duration: 0.65,
-            ease: "power4.inOut",
-          },
-          0
-        ).to(
-          curtainRightRef.current,
-          {
-            scaleX: 0,
-            duration: 0.65,
-            ease: "power4.inOut",
-          },
-          0.08
+      if (type === "hero") {
+        gsap.fromTo(
+          contentEl,
+          { opacity: 0, y: 40, scale: 0.98 },
+          { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out" }
         );
-      }
-
-      // 2. Smooth Section Content Entrance (Upward Slide + Fade + Subtle Scale & Blur reveal)
-      if (contentRef.current) {
+      } else if (type === "about") {
+        const tl = gsap.timeline({ scrollTrigger: stConfig });
         tl.fromTo(
-          contentRef.current,
-          {
-            opacity: 0,
-            y: 50,
-            scale: 0.97,
-            filter: "blur(6px)",
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 0.95,
-            ease: "power3.out",
-          },
-          "-=0.45"
+          contentEl,
+          { opacity: 0, x: -50, rotateY: -6 },
+          { opacity: 1, x: 0, rotateY: 0, duration: 0.9, ease: "power2.out" }
         );
-
-        // 3. Stagger reveal section titles, subtitles, and cards
-        const headerEl = contentRef.current.querySelector(".section-header, h2");
-        if (headerEl) {
-          tl.fromTo(
-            headerEl,
-            { opacity: 0, y: 25 },
-            { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
-            "-=0.7"
-          );
-        }
-
-        const cards = contentRef.current.querySelectorAll(
-          ".card, .about-card, .skill-category, .project-card, .certificate-card, .timeline-item, .training-item, .contact-container > *"
+      } else if (type === "skills") {
+        const tl = gsap.timeline({ scrollTrigger: stConfig });
+        tl.fromTo(
+          contentEl,
+          { opacity: 0, scale: 0.94, y: 30 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "back.out(1.2)" }
         );
-
-        if (cards.length > 0) {
-          tl.fromTo(
-            cards,
-            { opacity: 0, y: 35, scale: 0.96 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.75,
-              stagger: 0.08,
-              ease: "power3.out",
-            },
-            "-=0.5"
-          );
-        }
+      } else if (type === "projects") {
+        const tl = gsap.timeline({ scrollTrigger: stConfig });
+        tl.fromTo(
+          contentEl,
+          { opacity: 0, y: 50 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
+        );
+      } else if (type === "experience") {
+        const tl = gsap.timeline({ scrollTrigger: stConfig });
+        tl.fromTo(
+          contentEl,
+          { opacity: 0, x: 50, rotateX: 5 },
+          { opacity: 1, x: 0, rotateX: 0, duration: 0.9, ease: "power3.out" }
+        );
+      } else if (type === "certificates") {
+        const tl = gsap.timeline({ scrollTrigger: stConfig });
+        tl.fromTo(
+          contentEl,
+          { opacity: 0, y: 40, rotateX: -8 },
+          { opacity: 1, y: 0, rotateX: 0, duration: 0.95, ease: "power2.out" }
+        );
+      } else if (type === "contact") {
+        const tl = gsap.timeline({ scrollTrigger: stConfig });
+        tl.fromTo(
+          contentEl,
+          { opacity: 0, y: 35, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" }
+        );
+      } else {
+        const tl = gsap.timeline({ scrollTrigger: stConfig });
+        tl.fromTo(
+          contentEl,
+          { opacity: 0, y: 40 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
+        );
       }
     }, sectionEl);
 
     return () => ctx.revert();
-  }, []);
+  }, [type]);
 
   return (
     <div
       ref={sectionRef}
       id={id}
       className={`animated-section-wrapper ${className}`}
-      style={{ position: "relative", overflow: "hidden" }}
+      style={{ position: "relative" }}
     >
-      {/* GSAP Modern Gradient Curtains */}
-      <div
-        ref={curtainLeftRef}
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)",
-          transformOrigin: "left center",
-          zIndex: 10,
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        ref={curtainRightRef}
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%)",
-          transformOrigin: "right center",
-          zIndex: 9,
-          pointerEvents: "none",
-        }}
-      />
-
-      <div ref={contentRef} style={{ opacity: 0, willChange: "transform, opacity, filter" }}>
+      <div ref={contentRef} style={{ opacity: 0, willChange: "transform, opacity" }}>
         {children}
       </div>
     </div>
   );
 }
+

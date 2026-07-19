@@ -3,111 +3,112 @@
 import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
 import TiltCard from "./TiltCard";
-import { FaGraduationCap, FaBriefcase, FaTrophy } from "react-icons/fa";
+import { FaGraduationCap, FaBriefcase, FaTrophy, FaUserCheck, FaCheck } from "react-icons/fa";
 
 export default function About() {
+  const stats = [
+    { number: "2+", label: "Years Experience", color: "var(--primary)" },
+    { number: "9+", label: "Live & Software Projects", color: "var(--secondary)" },
+    { number: "3", label: "Professional Roles", color: "#10b981" },
+    { number: "100%", label: "Dedication & Adaptability", color: "#f59e0b" },
+  ];
+
   return (
-    <AnimatedSection>
-      <section id="about">
-        <h2>About Me</h2>
-        <div className="about-container">
-          <div className="about-content">
-            <div className="about-intro">
-              <h3>IT Student & Web Developer</h3>
-              <p>
-                I am a <strong>Bachelor of Information Technology</strong> student and <strong>Web Developer</strong> with experience designing and developing responsive, user-centric web applications.
-              </p>
-              <p>
-                I am passionate about creating scalable, high-performance digital experiences using modern web technologies, UI/UX design, 3D animations, interactive interfaces, responsive design, API integration, and collaborative software development practices.
-              </p>
-              <p>
-                I am an organized, efficient, and hardworking individual, able to communicate effectively both in teams and individually, and always willing to discover and accept new ideas to put into practice.
-              </p>
-            </div>
+    <AnimatedSection type="about" id="about">
+      <section className="about-section-revamped">
+        <div className="section-header">
+          <span className="section-tag">WHO I AM</span>
+          <h2>About Me</h2>
+          <p className="section-subtitle">
+            Passionate IT student and developer dedicated to crafting modern, scalable, and intuitive web solutions.
+          </p>
+        </div>
 
-            <div className="about-grid">
-              <TiltCard>
-                <div className="about-card">
-                  <div className="about-icon">
-                    <FaGraduationCap />
-                  </div>
-                  <h4>Education</h4>
-                  <p>
-                    Currently pursuing <strong>Bachelor of Information Technology</strong>
-                    with focus on software development and web technologies.
-                  </p>
-                  <ul>
-                    <li>Himalayan Whitehouse International College</li>
-                    <li>Purbanchal University (2022-Ongoing)</li>
-                    <li>Focus: Web Development & IT Fundamentals</li>
-                  </ul>
-                </div>
-              </TiltCard>
-
-              <TiltCard glowColor="rgba(236,72,153,0.5)">
-                <div className="about-card">
-                  <div className="about-icon">
-                    <FaBriefcase />
-                  </div>
-                  <h4>Professional Experience</h4>
-                  <p>
-                    Over <strong>2+ years</strong> of hands-on professional experience across three roles:
-                  </p>
-                  <ul>
-                    <li><strong>Internship</strong> — 3-month intensive internship at <strong>Varda Creatives</strong> (Node.js & Next.js)</li>
-                    <li><strong>Freelancing</strong> — 1+ year building real websites and web apps for various clients independently</li>
-                    <li><strong>Full-Time Employment</strong> — 1 year as a Web Developer at <strong>Motion Age</strong>, working on production-grade projects</li>
-                  </ul>
-                </div>
-              </TiltCard>
-
-              <TiltCard glowColor="rgba(20,184,166,0.5)">
-                <div className="about-card">
-                  <div className="about-icon">
-                    <FaTrophy />
-                  </div>
-                  <h4>Skills & Abilities</h4>
-                  <p>
-                    Beyond technical skills, I possess:
-                  </p>
-                  <ul>
-                    <li><strong>Team Leadership</strong> from different Project Leading and Hosting Events</li>
-                    <li><strong>Communication Skills</strong> through public interaction</li>
-                    <li><strong>Discipline</strong> from different Volunteering Activities and Sports Hosting</li>
-                    <li><strong>Adaptability</strong> to new ideas and technologies</li>
-                  </ul>
-                </div>
-              </TiltCard>
-            </div>
-
-            <div className="personal-quote">
-              <blockquote>
-                "I am organized, efficient and hard working, willing to discover and accept new ideas which can be put into practice effectively."
-              </blockquote>
+        {/* Bio Highlights Grid */}
+        <div className="about-hero-grid">
+          <div className="about-bio-card">
+            <h3>Building digital experiences with purpose</h3>
+            <p>
+              I am a <strong>Bachelor of Information Technology (BIT)</strong> student and <strong>Web Developer</strong> with over 2 years of professional experience across full-time employment, agency internships, and client freelance work.
+            </p>
+            <p>
+              My expertise spans modern web engineering—from frontend UI/UX development using <strong>React and Next.js</strong> to robust backend services with <strong>Node.js & Express</strong>, database integrations, and responsive cross-browser application architectures.
+            </p>
+            
+            <div className="about-highlights-list">
+              <div className="highlight-pill"><FaCheck /> Responsive Web Layouts</div>
+              <div className="highlight-pill"><FaCheck /> RESTful API Engineering</div>
+              <div className="highlight-pill"><FaCheck /> Clean & Maintainable Code</div>
+              <div className="highlight-pill"><FaCheck /> Team Leadership & Communication</div>
             </div>
           </div>
 
-          <div className="about-stats">
-            {[
-              { number: "9+", label: "Projects" },
-              { number: "2+", label: "Years Experience" },
-              { number: "10+", label: "Skills" },
-              { number: "2", label: "Languages" },
-            ].map((stat, i) => (
+          {/* 3D Interactive Stat Cards Grid */}
+          <div className="about-stats-matrix">
+            {stats.map((stat, index) => (
               <motion.div
-                key={i}
-                className="stat-item"
-                initial={{ opacity: 0, y: 30, rotateX: -30 }}
+                key={index}
+                className="stat-card-3d"
+                initial={{ opacity: 0, y: 30, rotateX: -15 }}
                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{ delay: i * 0.12, duration: 0.6, type: "spring" }}
-                whileHover={{ scale: 1.1, rotateY: 8 }}
-                style={{ transformStyle: "preserve-3d" }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ scale: 1.05, rotateY: 8, translateY: -5 }}
               >
-                <span className="stat-number">{stat.number}</span>
-                <span className="stat-label">{stat.label}</span>
+                <div className="stat-card-inner">
+                  <span className="stat-value" style={{ color: stat.color }}>{stat.number}</span>
+                  <span className="stat-name">{stat.label}</span>
+                </div>
               </motion.div>
             ))}
           </div>
+        </div>
+
+        {/* 3 Pillars: Education, Experience, Soft Skills */}
+        <div className="about-pillars-grid">
+          <TiltCard glowColor="rgba(99, 102, 241, 0.4)">
+            <div className="pillar-card">
+              <div className="pillar-icon-box">
+                <FaGraduationCap />
+              </div>
+              <h4>Education & Training</h4>
+              <p className="pillar-subtitle">Academic Foundation</p>
+              <ul>
+                <li><strong>Bachelor of IT (BIT)</strong> — Himalayan Whitehouse International College (Purbanchal University, 2022–Ongoing)</li>
+                <li>Specialization in Web Engineering, Software System Architecture, and Database Management Systems.</li>
+              </ul>
+            </div>
+          </TiltCard>
+
+          <TiltCard glowColor="rgba(236, 72, 153, 0.4)">
+            <div className="pillar-card">
+              <div className="pillar-icon-box secondary">
+                <FaBriefcase />
+              </div>
+              <h4>Professional Roles</h4>
+              <p className="pillar-subtitle">Industry Experience</p>
+              <ul>
+                <li><strong>Web Developer</strong> at MotionAge Pvt. Ltd. (1 Year full-time)</li>
+                <li><strong>Full Stack Developer Intern</strong> at Varda Creatives (3 Months Node.js & Next.js)</li>
+                <li><strong>Freelance Web Developer</strong> (1+ Year client implementations)</li>
+              </ul>
+            </div>
+          </TiltCard>
+
+          <TiltCard glowColor="rgba(16, 185, 129, 0.4)">
+            <div className="pillar-card">
+              <div className="pillar-icon-box accent">
+                <FaTrophy />
+              </div>
+              <h4>Leadership & Strengths</h4>
+              <p className="pillar-subtitle">Personal Excellence</p>
+              <ul>
+                <li><strong>Team Leadership & Coordination</strong> in college events & sports hosting</li>
+                <li><strong>Public Speaking & MC Skills</strong> (Bronze Medalist in Inter-College Poem Competitions)</li>
+                <li><strong>Volunteering & Discipline</strong> in sports & community campaigns</li>
+              </ul>
+            </div>
+          </TiltCard>
         </div>
       </section>
     </AnimatedSection>

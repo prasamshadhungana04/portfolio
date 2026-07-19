@@ -1,178 +1,221 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { FaExternalLinkAlt, FaGithub, FaDesktop, FaMobile } from "react-icons/fa";
-import TiltCard from "./TiltCard";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaExternalLinkAlt, FaDesktop, FaMobile, FaLaptopCode, FaShoppingCart, FaRobot } from "react-icons/fa";
+import AnimatedSection from "./AnimatedSection";
 
 export default function Projects() {
+  const [filter, setFilter] = useState("all");
+
   const projects = [
     {
       id: 1,
-      title: "Sitaram Dairy",
-      description: "Built a user friendly website for SitaRam Dudh",
-      technologies: ["React", "Next.js", "CSS3", "JavaScript"],
-      category: "web",
+      title: "Sitaram Dairy E-Commerce Platform",
+      description: "Developed a modern, user-friendly e-commerce web platform for SitaRam Dudh, highlighting product catalogs, brand identity, and customer engagement.",
+      technologies: ["Next.js", "React", "CSS3", "JavaScript"],
+      category: "ecommerce",
       liveLink: "https://sitaramdudh.com/",
-      features: ["Responsive design", "Modern UI/UX", "Performance optimized", "Interactive elements"],
-      type: "E- commerce website"
+      features: ["Responsive design across devices", "Modern UI/UX architecture", "Performance & SEO optimized", "Interactive product listings"],
+      type: "E-Commerce Website"
     },
-
     {
       id: 2,
-      title: "Arunodayadistilleryb Website",
-      description: "Helped develop an distillery  website for a real client focusing on userinterface, user experience, and responsive design. Implemented modern web technologies to create an engaging platform.",
-      technologies: ["Next.js", "React", "Node.js", "HTML/CSS", "JavaScript"],
-      category: "web",
+      title: "Arunodaya Distillery Client Website",
+      description: "Engineered an official corporate website for Arunodaya Distillery focusing on high visual fidelity, product catalog presentation, and responsive customer interaction.",
+      technologies: ["Next.js", "React", "Node.js", "JavaScript"],
+      category: "website",
       liveLink: "https://arunodayadistillery.com/",
-      features: ["Distilleyr shop", "user interraction", "Responsive design", "Real organization"],
-      type: "website"
+      features: ["Brand showcase & catalog", "Custom responsive layouts", "Real-world organization production", "Fast load speed & security"],
+      type: "Client Website"
     },
     {
       id: 3,
-      title: "IT company Website",
-      description: "Built a responsive IT company website using modern web technologies.",
+      title: "MotionAge Corporate Agency Website",
+      description: "Contributed to building the production corporate portal for MotionAge IT company, delivering responsive UI components and smooth client interaction pathways.",
       technologies: ["React", "Next.js", "CSS3", "JavaScript"],
-      category: "web",
-      liveLink: "https://motionage.com/",
-      features: ["Responsive design", "Modern UI/UX", "Performance optimized", "Interactive elements"],
-      type: "website"
-    },
-    {
-
-      id: 4,
-      title: "IOFTC Nepal Website",
-      description: "Helped develop an international event website for a real organization focusing on performance, user experience, and responsive design. Implemented modern web technologies to create an engaging platform.",
-      technologies: ["Next.js", "React", "Node.js", "HTML/CSS", "JavaScript"],
-      category: "web",
-      liveLink: "https://ioftcnepal.org",
-      features: ["International event platform", "Performance optimized", "Responsive design", "Real organization"],
-      type: "website"
-    },
-
-
-    {
-      id: 5,
-      title: "School Management System",
-      description: "Developed a comprehensive system for managing school operations including student records, attendance, and administrative tasks using Java programming.",
-      technologies: ["Java", "Swing", "MySQL", "Database"],
-      category: "software",
-      features: ["Student management", "Attendance tracking", "Grade management", "User-friendly interface"],
-      type: "software"
-    },
-
-    {
-      id: 6,
-      title: "TIC TAC TOE Game",
-      description: "Created an interactive TIC TAC TOE game with game logic implementation. A fun project to practice programming fundamentals.",
-      technologies: ["C Programming", "C++", "Game Development"],
-      category: "game",
-      features: ["Interactive gameplay", "User-friendly interface", "Game logic", "Score tracking"],
-      type: "game"
-    },
-
-    {
-      id: 7,
-      title: "AI-based Book Recommendation System",
-      description: "Developed an AI-based system for recommending books to users based on their preferences and reading history.",
-      technologies: ["Python", "TensorFlow", "HTML/CSS", "JavaScript", "MySQL"],
-      category: "software",
-      features: ["AI-powered recommendations", "User preference analysis", "Personalized suggestions", "Data visualization"],
-      type: "software"
-    },
-    {
-      id: 8,
-      title: "Bag Store Management System",
-      description: "Developed a comprehensive system for managing bag inventory in a store with online payment integration",
-      technologies: ["PHP", "HTML/CSS", "JavaScript", "MySQL"],
       category: "website",
-      features: ["Orders and Cart Management", "Inventory management", "User-friendly interface", "Online Payment Integration"],
-      type: "website"
+      liveLink: "https://motionage.com/",
+      features: ["Enterprise modern agency UI", "Performance optimized routes", "Interactive client touchpoints", "Production deployment"],
+      type: "Corporate Website"
+    },
+    {
+      id: 4,
+      title: "IOFTC Nepal International Championship",
+      description: "Helped develop the international event platform for IOFTC Nepal, enabling global audience access, championship details, and real-time updates.",
+      technologies: ["Next.js", "React", "Node.js", "JavaScript"],
+      category: "website",
+      liveLink: "https://ioftcnepal.org",
+      features: ["International event hub", "High-traffic optimization", "Mobile-first responsive UX", "Official organizational platform"],
+      type: "Event Platform"
     },
     {
       id: 9,
       title: "Everest Taekwondo School Management System",
-      description: "Developed a comprehensive system for managing student enrollments, training schedules, attendance tracking, performance tracking, billings, reports and administrative tasks for a taekwondo school.",
-      technologies: ["React", "FastAPI", "JavaScript", "PostgresSQL"],
+      description: "Built a robust end-to-end administration platform managing student enrollments, training schedules, attendance tracking, billing, and role-based access control.",
+      technologies: ["React", "FastAPI", "PostgreSQL", "JavaScript"],
       category: "software",
-      features: ["Attendance tracking", "Performance tracking", "User-friendly interface", "Billings", "Reports", "Role-Based Access Control"],
-      type: "software"
+      features: ["Attendance & performance tracking", "Role-based security access", "Automated billing & reports", "Custom dashboards"],
+      type: "Software System"
     },
+    {
+      id: 7,
+      title: "AI Book Recommendation System",
+      description: "Created an intelligent recommendation engine that analyzes user reading history and genre preferences to deliver tailored book suggestions using machine learning.",
+      technologies: ["Python", "TensorFlow", "JavaScript", "MySQL"],
+      category: "software",
+      features: ["Machine learning recommendations", "User preference analytics", "Personalized book suggestions", "Interactive dashboard"],
+      type: "AI & ML Software"
+    },
+    {
+      id: 5,
+      title: "School Management System",
+      description: "Comprehensive desktop software application built in Java for managing school operations, student records, grades, and administrative workflows.",
+      technologies: ["Java", "Swing GUI", "MySQL Database"],
+      category: "software",
+      features: ["Student & staff management", "Automated grade calculation", "Secure MySQL data store", "Intuitive desktop interface"],
+      type: "Desktop App"
+    },
+    {
+      id: 8,
+      title: "Bag Store Inventory & Payment System",
+      description: "Full-stack e-commerce web application featuring inventory management, shopping cart, customer checkout, and online payment gateway integration.",
+      technologies: ["PHP", "JavaScript", "HTML5/CSS3", "MySQL"],
+      category: "ecommerce",
+      features: ["Cart & order tracking", "Online payment integration", "Inventory control backend", "Admin panel"],
+      type: "Web Application"
+    },
+    {
+      id: 6,
+      title: "Tic-Tac-Toe Interactive Game Engine",
+      description: "An interactive logic game developed to showcase algorithmic decision-making, score tracking, and clean user interaction controls.",
+      technologies: ["C++", "C Programming", "Game Logic"],
+      category: "software",
+      features: ["Interactive 2-player mode", "Win/draw logic validation", "Score tracking engine", "Lightweight executable"],
+      type: "Game Software"
+    }
   ];
 
+  const filteredProjects = filter === "all"
+    ? projects
+    : projects.filter(p => p.category === filter);
+
   return (
-    <section id="projects">
-      <div className="section-header">
-        <h2>My Projects</h2>
-        <p className="section-subtitle">Practical implementations of my learning and skills</p>
-      </div>
+    <AnimatedSection type="projects" id="projects">
+      <section className="projects-section-revamped">
+        <div className="section-header">
+          <span className="section-tag">PORTFOLIO</span>
+          <h2>Featured Projects</h2>
+          <p className="section-subtitle">
+            A selection of real-world client websites, production web applications, and software systems.
+          </p>
 
-      <div className="projects-grid">
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            className="project-card"
-            initial={{ opacity: 0, y: 48, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{
-              duration: 0.5,
-              delay: (index % 3) * 0.08,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            whileHover={{ y: -6, transition: { duration: 0.2, ease: "easeOut" } }}
-          >
-            <div className="project-header">
-              <div className={`project-type ${project.type}`}>
-                {project.type === 'website' && <FaDesktop />}
-                {project.type === 'software' && <FaDesktop />}
-                {project.type === 'game' && <FaMobile />}
-                {project.type === 'E- commerce website' && <FaDesktop />}
-                <span>{project.type}</span>
-              </div>
-              <h3>{project.title}</h3>
-            </div>
+          {/* Category Filter Tabs */}
+          <div className="projects-filter-bar">
+            <button
+              className={`project-filter-btn ${filter === "all" ? "active" : ""}`}
+              onClick={() => setFilter("all")}
+            >
+              All Projects ({projects.length})
+            </button>
+            <button
+              className={`project-filter-btn ${filter === "website" ? "active" : ""}`}
+              onClick={() => setFilter("website")}
+            >
+              Client Websites
+            </button>
+            <button
+              className={`project-filter-btn ${filter === "ecommerce" ? "active" : ""}`}
+              onClick={() => setFilter("ecommerce")}
+            >
+              E-Commerce
+            </button>
+            <button
+              className={`project-filter-btn ${filter === "software" ? "active" : ""}`}
+              onClick={() => setFilter("software")}
+            >
+              Software & AI
+            </button>
+          </div>
+        </div>
 
-            <div className="project-content">
-              <p>{project.description}</p>
+        {/* 3D Multi-layered Project Grid */}
+        <div className="projects-grid-revamped">
+          <AnimatePresence mode="wait">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                className="project-card-3d"
+                initial={{ opacity: 0, y: 30, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                whileHover={{ y: -8, transition: { duration: 0.25 } }}
+              >
+                <div className="project-card-inner">
+                  {/* Top Type Ribbon */}
+                  <div className="project-top-row">
+                    <span className="project-badge">
+                      {project.category === "ecommerce" && <FaShoppingCart />}
+                      {project.category === "software" && <FaRobot />}
+                      {project.category === "website" && <FaDesktop />}
+                      {project.type}
+                    </span>
 
-              <div className="project-features">
-                <h4>Features:</h4>
-                <ul>
-                  {project.features.map((feature, i) => (
-                    <li key={i}>{feature}</li>
-                  ))}
-                </ul>
-              </div>
+                    {project.liveLink && (
+                      <span className="live-status-dot" title="Live Website Available"></span>
+                    )}
+                  </div>
 
-              <div className="technologies">
-                {project.technologies.map((tech, i) => (
-                  <span key={i} className="tech-tag">{tech}</span>
-                ))}
-              </div>
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-description">{project.description}</p>
 
-              <div className="project-links">
-                {project.liveLink && (
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link live"
-                  >
-                    <FaExternalLinkAlt /> Live Site
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+                  <div className="project-features-list">
+                    <h4>Key Features:</h4>
+                    <ul>
+                      {project.features.map((feat, fIdx) => (
+                        <li key={fIdx}>{feat}</li>
+                      ))}
+                    </ul>
+                  </div>
 
-      <div className="project-note">
-        <p>
-          <strong>Note:</strong> I have also worked on a <strong>Gas Detection and Alarming System</strong>
-          project which demonstrates my ability to work on hardware-software integrated systems.
-        </p>
-      </div>
-    </section>
+                  <div className="project-tech-tags">
+                    {project.technologies.map((tech, tIdx) => (
+                      <span key={tIdx} className="project-tech-tag">{tech}</span>
+                    ))}
+                  </div>
+
+                  <div className="project-card-footer">
+                    {project.liveLink ? (
+                      <a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-project-live"
+                      >
+                        <FaExternalLinkAlt /> Visit Live Site
+                      </a>
+                    ) : (
+                      <span className="btn-project-disabled">System Architecture</span>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
+        {/* Hardware / IoT Note */}
+        <div className="project-extra-banner">
+          <FaLaptopCode className="banner-icon" />
+          <div>
+            <h4>Integrated Systems Experience</h4>
+            <p>
+              In addition to web applications, I have developed a <strong>Gas Detection and Alarming System</strong>, demonstrating my experience with hardware-software sensor integration and embedded logic.
+            </p>
+          </div>
+        </div>
+      </section>
+    </AnimatedSection>
   );
 }

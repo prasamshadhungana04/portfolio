@@ -1,85 +1,104 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Hero3DCanvas from "./Hero3DCanvas";
+import AnimatedSection from "./AnimatedSection";
+import { FaArrowRight, FaDownload, FaCode, FaLaptopCode, FaCheckCircle } from "react-icons/fa";
 
 export default function Hero() {
   return (
-    <motion.section
-      className="hero"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-    >
-      <motion.div
-        className="hero-content"
-        initial={{ y: 30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.2 }}
-      >
-        <h1>Hi, I'm Prasamsha Dhungana 👋</h1>
-        
-        <motion.h3
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4 }}
-        >
-          IT Student & Web Developer
-        </motion.h3>
+    <AnimatedSection type="hero">
+      <section id="hero" className="hero-section-new">
+        {/* Interactive 3D Node Net Canvas Background */}
+        <Hero3DCanvas />
 
-        <motion.p
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="hero-description"
-        >
-          Aspiring web developer with hands-on experience in <strong>React, Next.js & Node.js</strong>. 
-          Currently pursuing Bachelor of IT while building practical projects and enhancing my skills 
-          in modern web technologies.
-        </motion.p>
+        <div className="hero-wrapper">
+          {/* Left Text Content */}
+          <motion.div
+            className="hero-main-content"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <div className="hero-status-pill">
+              <span className="status-pulse"></span>
+              <span className="status-text">Available for Web Dev & Freelance Opportunities</span>
+            </div>
 
-        <motion.div
-          className="hero-highlights"
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
-          <div className="highlight">
-            <span className="highlight-number">3+</span>
-            <span className="highlight-text">Projects Completed</span>
-          </div>
-          <div className="highlight">
-            <span className="highlight-number">3</span>
-            <span className="highlight-text">Months Internship</span>
-          </div>
-          <div className="highlight">
-            <span className="highlight-number">2+</span>
-            <span className="highlight-text">Years Work Experience</span>
-          </div>
-        </motion.div>
+            <h1 className="hero-title">
+              Hi, I'm <span className="hero-name-gradient">Prasamsha Dhungana</span> 👋
+            </h1>
 
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="hero-buttons"
-        >
-          <a href="#projects" className="btn primary">View My Work</a>
-          <a href="#contact" className="btn outline">Get In Touch</a>
-          <a href="/prasamsha.pdf" target = "_blank" download className="btn secondary">Download CV</a>
-        </motion.div>
-      </motion.div>
+            <h2 className="hero-role">
+              Full Stack Web Developer & IT Student
+            </h2>
 
-      <motion.div 
-        className="hero-image"
-        initial={{ x: 50, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ delay: 0.5 }}
-      >
-        
-         <div className="image-placeholder">
-          <img src="/Profile.jpeg" alt="My Profile" />
+            <p className="hero-bio">
+              Crafting high-performance, modern web applications with <strong>React, Next.js & Node.js</strong>. 
+              Proven track record across full-time employment at <strong>MotionAge</strong>, intensive internship at <strong>Varda Creatives</strong>, and production client projects.
+            </p>
+
+            {/* Quick Metrics */}
+            <div className="hero-stats-row">
+              <div className="hero-stat-card">
+                <span className="hero-stat-number">2+ Yrs</span>
+                <span className="hero-stat-label">Web Dev Experience</span>
+              </div>
+              <div className="hero-stat-card">
+                <span className="hero-stat-number">9+</span>
+                <span className="hero-stat-label">Projects Built</span>
+              </div>
+              <div className="hero-stat-card">
+                <span className="hero-stat-number">100%</span>
+                <span className="hero-stat-label">Client Satisfaction</span>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="hero-cta-group">
+              <a href="#projects" className="btn-hero-primary">
+                View My Work <FaArrowRight />
+              </a>
+              <a href="#contact" className="btn-hero-secondary">
+                Get In Touch
+              </a>
+              <a href="/prasamsha.pdf" target="_blank" download className="btn-hero-outline">
+                <FaDownload /> Download CV
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right 3D Profile Showcase */}
+          <motion.div
+            className="hero-profile-container"
+            initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+          >
+            <div className="profile-3d-frame">
+              {/* Outer 3D glowing ring */}
+              <div className="ring-glow-outer"></div>
+
+              {/* Profile Image with 3D shadow */}
+              <div className="profile-img-holder">
+                <img src="/Profile.jpeg" alt="Prasamsha Dhungana" className="profile-photo" />
+              </div>
+
+              {/* Floating tech badge 1 */}
+              <div className="floating-badge badge-top-right">
+                <FaCode className="badge-icon" />
+                <span>Next.js & React</span>
+              </div>
+
+              {/* Floating tech badge 2 */}
+              <div className="floating-badge badge-bottom-left">
+                <FaLaptopCode className="badge-icon" />
+                <span>Node.js Backend</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
-      </motion.div>
-    </motion.section>
+      </section>
+    </AnimatedSection>
   );
 }
