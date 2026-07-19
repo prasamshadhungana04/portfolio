@@ -2,6 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { FaMoon, FaSun, FaFileDownload } from "react-icons/fa";
+import gsap from "gsap";
+import { ScrollToPlugin } from "gsap/dist/ScrollToPlugin";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollToPlugin);
+}
 
 export default function Navbar() {
   const [theme, setTheme] = useState("light");
@@ -24,11 +30,15 @@ export default function Navbar() {
     document.documentElement.setAttribute("data-theme", newTheme);
   };
 
-  // Smooth scroll to section
+  // Ultra-smooth GSAP scroll to section
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      gsap.to(window, {
+        duration: 1.1,
+        scrollTo: { y: element, offsetY: 70 },
+        ease: "power3.inOut"
+      });
       setMobileMenuOpen(false); // close mobile menu after click
     }
   };

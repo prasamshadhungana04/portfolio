@@ -1,18 +1,31 @@
 import Image from "next/image";
 import AnimatedSection from "./AnimatedSection";
-import { FaCertificate, FaCalendarAlt, FaBuilding } from "react-icons/fa";
+import { FaCertificate, FaCalendarAlt, FaBuilding, FaFilePdf, FaExternalLinkAlt } from "react-icons/fa";
 
 export default function Certificates() {
   const certificates = [
     {
       id: 1,
-      title: "Node.js & Next.js Internship",
+      title: "Node.js & Next.js Internship Certificate",
       issuer: "Varda Creatives",
       date: "April 16, 2025",
       duration: "3 Months",
-      description: "Successfully completed a three-month internship focusing on responsive web layout design and performance optimization using Node.js and Next.js.",
+      description: "Successfully completed a three-month intensive internship focusing on responsive web layout design, full-stack workflow, and performance optimization using Node.js and Next.js.",
       skills: ["Node.js", "Next.js", "Web Development", "Performance Optimization"],
-      image: "/Prasamsha.png"
+      image: "/Prasamsha.png",
+      badge: "Certificate of Internship"
+    },
+    {
+      id: 2,
+      title: "Full Stack Developer (React.js & Node.js) Experience Certificate",
+      issuer: "MotionAge Pvt. Ltd.",
+      date: "August 27, 2026",
+      duration: "June 20, 2025 – August 25, 2026",
+      description: "Certified employment as a Full Stack Developer (React.js & Node.js). Key responsibilities included designing, developing, testing, and maintaining scalable web applications, building secure Node.js & Express.js backend services, RESTful APIs, frontend engineering, and database integration.",
+      skills: ["React.js", "Node.js", "Express.js", "RESTful APIs", "JavaScript", "HTML5 & CSS3", "Database Technologies"],
+      image: "/MotionAge_Certificate.png",
+      pdfUrl: "/motionage-experience-certificate.pdf",
+      badge: "Experience Certificate"
     }
   ];
 
@@ -25,11 +38,11 @@ export default function Certificates() {
   ];
 
   return (
-    <AnimatedSection>
-      <section id="certificates">
+    <AnimatedSection id="certificates">
+      <section>
         <div className="section-header">
-          <h2>Certifications & Training</h2>
-          <p className="section-subtitle">Formal recognition of my skills and training</p>
+          <h2>Certifications & Experience Certificates</h2>
+          <p className="section-subtitle">Formal recognition of my professional experience, skills, and technical training</p>
         </div>
 
         <div className="certificates-container">
@@ -38,17 +51,18 @@ export default function Certificates() {
               <div className="certificate-image">
                 <Image
                   src={cert.image}
-                  width={400}
-                  height={560}
+                  width={420}
+                  height={580}
                   alt={cert.title}
                   className="certificate-img"
+                  style={{ objectFit: "contain", height: "auto", width: "100%", maxHeight: "500px" }}
                 />
               </div>
               
               <div className="certificate-details">
                 <div className="certificate-badge">
                   <FaCertificate />
-                  <span>Certificate of Internship</span>
+                  <span>{cert.badge}</span>
                 </div>
                 
                 <h3>{cert.title}</h3>
@@ -63,20 +77,42 @@ export default function Certificates() {
                     <span><strong>Date:</strong> {cert.date}</span>
                   </div>
                   <div className="info-item">
-                    <span><strong>Duration:</strong> {cert.duration}</span>
+                    <span><strong>Tenure / Duration:</strong> {cert.duration}</span>
                   </div>
                 </div>
                 
                 <p className="certificate-description">{cert.description}</p>
                 
                 <div className="certificate-skills">
-                  <h4>Skills Gained:</h4>
+                  <h4>Skills & Technologies:</h4>
                   <div className="skill-tags">
                     {cert.skills.map((skill, index) => (
                       <span key={index} className="skill-tag">{skill}</span>
                     ))}
                   </div>
                 </div>
+
+                {cert.pdfUrl && (
+                  <div className="certificate-actions" style={{ marginTop: "1.5rem", display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+                    <a 
+                      href={cert.pdfUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="btn project-link live"
+                      style={{ padding: "0.6rem 1.4rem", textDecoration: "none" }}
+                    >
+                      <FaExternalLinkAlt /> View Official PDF Certificate
+                    </a>
+                    <a 
+                      href={cert.pdfUrl} 
+                      download 
+                      className="btn project-link"
+                      style={{ padding: "0.6rem 1.4rem", textDecoration: "none", border: "1px solid var(--primary)" }}
+                    >
+                      <FaFilePdf /> Download PDF
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           ))}
@@ -96,12 +132,10 @@ export default function Certificates() {
 
         <div className="certificate-note">
           <p>
-            <strong>Note:</strong> My certifications also include various achievements in Poem Competitions, 
-            including Bronze Medal in Inter College Poem Competitions and Hosting different events as MC for 
-            frequent times.
+            <strong>Note:</strong> My certifications also include achievements in Poem Competitions (including Bronze Medal in Inter-College Poem Competitions) and frequent roles hosting events as MC.
           </p>
         </div>
       </section>
     </AnimatedSection>
   );
-}
+}

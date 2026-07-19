@@ -1,21 +1,121 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
-const EASING = [0.16, 1, 0.3, 1]; // expo-out — fast-in, float-to-rest
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
-export default function AnimatedSection({ children, className = "" }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px 0px" });
+export default function AnimatedSection({ children, className = "", id = "" }) {
+  const sectionRef = useRef(null);
+  const curtainLeftRef = useRef(null);
+  const curtainRightRef = useRef(null);
+  const contentRef = useRef(null);
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const ctx = gsap.context(() => {
+      // Create master section timeline with ScrollTrigger
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionEl,
+          start: "top 88%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      // 1. Sleek GSAP Curtain Wipe Effect (Inspired by webxnepal.com high-tech transition)
+      if (curtainLeftRef.current && curtainRightRef.current) {
+        tl.to(
+          curtainLeftRef.current,
+          {
+            scaleX: 0,
+            duration: 0.65,
+            ease: "power4.inOut",
+          },
+          0
+        ).to(
+          curtainRightRef.current,
+          {
+            scaleX: 0,
+            duration: 0.65,
+            ease: "power4.inOut",
+          },
+          0.08
+        );
+      }
+
+      // 2. Smooth Section Content Entrance (Upward Slide + Fade + Subtle Scale & Blur reveal)
+      if (contentRef.current) {
+        tl.fromTo(
+          contentRef.current,
+          {
+            opacity: 0,
+            y: 50,
+            scale: 0.97,
+            filter: "blur(6px)",
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.95,
+            ease: "power3.out",
+          },
+          "-=0.45"
+        );
+
+        // 3. Stagger reveal section titles, subtitles, and cards
+        const headerEl = contentRef.current.querySelector(".section-header, h2");
+        if (headerEl) {
+          tl.fromTo(
+            headerEl,
+            { opacity: 0, y: 25 },
+            { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+            "-=0.7"
+          );
+        }
+
+        const cards = contentRef.current.querySelectorAll(
+          ".card, .about-card, .skill-category, .project-card, .certificate-card, .timeline-item, .training-item, .contact-container > *"
+        );
+
+        if (cards.length > 0) {
+          tl.fromTo(
+            cards,
+            { opacity: 0, y: 35, scale: 0.96 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.75,
+              stagger: 0.08,
+              ease: "power3.out",
+            },
+            "-=0.5"
+          );
+        }
+      }
+    }, sectionEl);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div ref={ref} className={`animated-section-wrapper ${className}`} style={{ position: "relative", overflow: "hidden" }}>
-      {/* Left curtain */}
-      <motion.div
-        initial={{ scaleX: 1 }}
-        animate={isInView ? { scaleX: 0 } : { scaleX: 1 }}
-        transition={{ duration: 0.55, ease: EASING, delay: 0 }}
+    <div
+      ref={sectionRef}
+      id={id}
+      className={`animated-section-wrapper ${className}`}
+      style={{ position: "relative", overflow: "hidden" }}
+    >
+      {/* GSAP Modern Gradient Curtains */}
+      <div
+        ref={curtainLeftRef}
         style={{
           position: "absolute",
           inset: 0,
@@ -25,11 +125,8 @@ export default function AnimatedSection({ children, className = "" }) {
           pointerEvents: "none",
         }}
       />
-      {/* Right curtain */}
-      <motion.div
-        initial={{ scaleX: 1 }}
-        animate={isInView ? { scaleX: 0 } : { scaleX: 1 }}
-        transition={{ duration: 0.55, ease: EASING, delay: 0.08 }}
+      <div
+        ref={curtainRightRef}
         style={{
           position: "absolute",
           inset: 0,
@@ -40,14 +137,9 @@ export default function AnimatedSection({ children, className = "" }) {
         }}
       />
 
-      {/* Content slides up beneath curtains */}
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-        transition={{ duration: 0.6, ease: EASING, delay: 0.25 }}
-      >
+      <div ref={contentRef} style={{ opacity: 0, willChange: "transform, opacity, filter" }}>
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 }
