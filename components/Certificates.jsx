@@ -1,23 +1,24 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import AnimatedSection from "./AnimatedSection";
-import { FaCertificate, FaBuilding, FaCalendarAlt, FaExternalLinkAlt, FaFilePdf, FaCheckCircle, FaAward } from "react-icons/fa";
+import { FaCertificate, FaBuilding, FaCalendarAlt, FaExternalLinkAlt, FaFilePdf, FaCheckCircle, FaAward, FaSearchPlus, FaTimes } from "react-icons/fa";
 
 export default function Certificates() {
+  const [selectedMedia, setSelectedMedia] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedMedia(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const certificates = [
-    {
-      id: 2,
-      title: "Full Stack Developer (React.js & Node.js) Experience Certificate",
-      issuer: "MotionAge Pvt. Ltd.",
-      date: "August 27, 2026",
-      duration: "June 20, 2025 – August 25, 2026",
-      description: "Official certification of employment as Full Stack Web Developer. Certified for designing, developing, testing, and maintaining production-grade web applications, RESTful Node.js/Express APIs, database integration, and performance tuning.",
-      skills: ["React.js", "Node.js", "Express.js", "RESTful APIs", "JavaScript", "HTML5 & CSS3", "Database Management"],
-      image: "/MotionAge_Certificate.png",
-      pdfUrl: "/motionage-experience-certificate.pdf",
-      badge: "Verified Employment Certificate"
-    },
     {
       id: 1,
       title: "Node.js & Next.js Internship Certificate",
@@ -28,6 +29,18 @@ export default function Certificates() {
       skills: ["Node.js", "Next.js", "Web Development", "UI/UX Layouts", "Performance Tuning"],
       image: "/Prasamsha.png",
       badge: "Verified Internship Certificate"
+    },
+    {
+      id: 2,
+      title: "Full Stack Developer (React.js & Node.js) Experience Certificate",
+      issuer: "MotionAge Pvt. Ltd.",
+      date: "August 27, 2026",
+      duration: "June 20, 2025 – August 25, 2026",
+      description: "Official certification of employment as Full Stack Web Developer. Certified for designing, developing, testing, and maintaining production-grade web applications, RESTful Node.js/Express APIs, database integration, and performance tuning.",
+      skills: ["React.js", "Node.js", "Express.js", "RESTful APIs", "JavaScript", "HTML5 & CSS3", "Database Management"],
+      image: "/MotionAge_Certificate.jpg",
+      pdfUrl: "/motionage-experience-certificate.pdf",
+      badge: "Verified Employment Certificate"
     }
   ];
 
@@ -53,7 +66,12 @@ export default function Certificates() {
         <div className="certificates-grid-3d">
           {certificates.map((cert) => (
             <div key={cert.id} className="certificate-card-3d">
-              <div className="cert-image-frame">
+              <div 
+                className="cert-image-frame"
+                onClick={() => setSelectedMedia({ image: cert.image, title: cert.title })}
+                style={{ cursor: "pointer" }}
+                title="Click to view full image"
+              >
                 <Image
                   src={cert.image}
                   width={460}
@@ -63,8 +81,8 @@ export default function Certificates() {
                   style={{ objectFit: "contain", width: "100%", height: "auto" }}
                 />
                 <div className="cert-img-overlay">
-                  <FaAward className="overlay-icon" />
-                  <span>Verified Credential</span>
+                  <FaSearchPlus className="overlay-icon" />
+                  <span>Click for Full Image</span>
                 </div>
               </div>
 
@@ -98,16 +116,26 @@ export default function Certificates() {
                   </div>
                 </div>
 
-                {cert.pdfUrl && (
-                  <div className="cert-actions-row">
+                <div className="cert-actions-row">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMedia({ image: cert.image, title: cert.title })}
+                    className="btn-cert-primary"
+                    style={{ border: "none", cursor: "pointer" }}
+                  >
+                    <FaSearchPlus /> View Full Image
+                  </button>
+                  {cert.pdfUrl && (
                     <a
                       href={cert.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-cert-primary"
+                      className="btn-cert-outline"
                     >
                       <FaExternalLinkAlt /> View Official PDF
                     </a>
+                  )}
+                  {cert.pdfUrl && (
                     <a
                       href={cert.pdfUrl}
                       download
@@ -115,8 +143,8 @@ export default function Certificates() {
                     >
                       <FaFilePdf /> Download PDF
                     </a>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           ))}
@@ -142,6 +170,37 @@ export default function Certificates() {
             <strong>Honors & Extracurriculars:</strong> Bronze Medalist in Inter-College Poem Competitions, Certificate of Participation in national speech contests, and frequent Master of Ceremonies (MC) for university events.
           </p>
         </div>
+
+        {/* Full Image Modal Lightbox */}
+        {selectedMedia && (
+          <div 
+            className="cert-lightbox-modal"
+            onClick={() => setSelectedMedia(null)}
+          >
+            <div 
+              className="lightbox-content-box"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="lightbox-header">
+                <h4>{selectedMedia.title}</h4>
+                <button 
+                  className="lightbox-close-btn"
+                  onClick={() => setSelectedMedia(null)}
+                  aria-label="Close modal"
+                >
+                  <FaTimes />
+                </button>
+              </div>
+              <div className="lightbox-image-wrapper">
+                <img 
+                  src={selectedMedia.image} 
+                  alt={selectedMedia.title} 
+                  className="lightbox-full-img"
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     </AnimatedSection>
   );
