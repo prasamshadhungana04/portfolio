@@ -34,8 +34,6 @@ export default function Certificates() {
       id: 2,
       title: "Full Stack Developer (React.js & Node.js) Experience Certificate",
       issuer: "MotionAge Pvt. Ltd.",
-      date: "August 27, 2026",
-      duration: "June 20, 2025 – August 25, 2026",
       description: "Official certification of employment as Full Stack Web Developer. Certified for designing, developing, testing, and maintaining production-grade web applications, RESTful Node.js/Express APIs, database integration, and performance tuning.",
       skills: ["React.js", "Node.js", "Express.js", "RESTful APIs", "JavaScript", "HTML5 & CSS3", "Database Management"],
       image: "/MotionAge_Certificate.jpg",
@@ -94,15 +92,21 @@ export default function Certificates() {
                 <h3>{cert.title}</h3>
 
                 <div className="cert-meta-list">
-                  <div className="cert-meta-item">
-                    <FaBuilding /> <span><strong>Issuer:</strong> {cert.issuer}</span>
-                  </div>
-                  <div className="cert-meta-item">
-                    <FaCalendarAlt /> <span><strong>Date:</strong> {cert.date}</span>
-                  </div>
-                  <div className="cert-meta-item">
-                    <span><strong>Tenure:</strong> {cert.duration}</span>
-                  </div>
+                  {cert.issuer && (
+                    <div className="cert-meta-item">
+                      <FaBuilding /> <span><strong>Issuer:</strong> {cert.issuer}</span>
+                    </div>
+                  )}
+                  {cert.date && (
+                    <div className="cert-meta-item">
+                      <FaCalendarAlt /> <span><strong>Date:</strong> {cert.date}</span>
+                    </div>
+                  )}
+                  {cert.duration && (
+                    <div className="cert-meta-item">
+                      <span><strong>Tenure:</strong> {cert.duration}</span>
+                    </div>
+                  )}
                 </div>
 
                 <p className="cert-summary">{cert.description}</p>

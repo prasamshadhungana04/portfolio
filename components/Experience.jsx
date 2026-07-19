@@ -39,7 +39,7 @@ export default function Experience() {
         "Handled live server deployments, domain management, and production debugging"
       ],
       type: "Full-Time Employee",
-      duration: "1 Year",
+      duration: "June 20, 2025 – July 09, 2026",
       certificate: true
     },
     {
