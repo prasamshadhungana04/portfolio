@@ -93,10 +93,18 @@ export default function Contact() {
           <h4>Availability Status</h4>
           <div className="status-indicator">
             <div className="status-dot available"></div>
-            <span>Available for internships, web development jobs and freelance projects</span>
+            <span>Available for Full Time / Part Time Web Developer</span>
+          </div>
+          <div className="status-indicator">
+            <div className="status-dot available"></div>
+            <span>Freelancer</span>
+          </div>
+          <div className="status-indicator">
+            <div className="status-dot available"></div>
+            <span>Teaching Coding</span>
           </div>
           <p className="status-note">
-            Currently open to web development opportunities, collaborative projects, 
+            Currently open to web development opportunities, collaborative projects,
             and learning experiences in the IT field.
           </p>
         </div>

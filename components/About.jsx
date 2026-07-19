@@ -1,4 +1,8 @@
+"use client";
+
+import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
+import TiltCard from "./TiltCard";
 import { FaGraduationCap, FaBriefcase, FaTrophy } from "react-icons/fa";
 
 export default function About() {
@@ -9,66 +13,71 @@ export default function About() {
         <div className="about-container">
           <div className="about-content">
             <div className="about-intro">
-              <h3>IT Student & Aspiring Web Developer</h3>
+              <h3>IT Student & Web Developer</h3>
               <p>
-                I am an organized, efficient, and hardworking <strong>Bachelor of Information Technology</strong> student at 
-                <strong> Himalayan Whitehouse International College (Purbanchal University)</strong>.
-                My goal is to become a successful web developer by continuously learning and applying new technologies.
+                I am a <strong>Bachelor of Information Technology</strong> student and <strong>Web Developer</strong> with experience designing and developing responsive, user-centric web applications.
               </p>
               <p>
-                I am a good listener and learner, able to communicate effectively both in teams and individually.
+                I am passionate about creating scalable, high-performance digital experiences using modern web technologies, UI/UX design, 3D animations, interactive interfaces, responsive design, API integration, and collaborative software development practices.
+              </p>
+              <p>
+                I am an organized, efficient, and hardworking individual, able to communicate effectively both in teams and individually, and always willing to discover and accept new ideas to put into practice.
               </p>
             </div>
 
             <div className="about-grid">
-              <div className="about-card">
-                <div className="about-icon">
-                  <FaGraduationCap />
+              <TiltCard>
+                <div className="about-card">
+                  <div className="about-icon">
+                    <FaGraduationCap />
+                  </div>
+                  <h4>Education</h4>
+                  <p>
+                    Currently pursuing <strong>Bachelor of Information Technology</strong>
+                    with focus on software development and web technologies.
+                  </p>
+                  <ul>
+                    <li>Himalayan Whitehouse International College</li>
+                    <li>Purbanchal University (2022-Ongoing)</li>
+                    <li>Focus: Web Development & IT Fundamentals</li>
+                  </ul>
                 </div>
-                <h4>Education</h4>
-                <p>
-                  Currently pursuing <strong>Bachelor of Information Technology</strong> 
-                  with focus on software development and web technologies.
-                </p>
-                <ul>
-                  <li>Himalayan Whitehouse International College</li>
-                  <li>Purbanchal University (2022-Ongoing)</li>
-                  <li>Focus: Web Development & IT Fundamentals</li>
-                </ul>
-              </div>
+              </TiltCard>
 
-              <div className="about-card">
-                <div className="about-icon">
-                  <FaBriefcase />
+              <TiltCard glowColor="rgba(236,72,153,0.5)">
+                <div className="about-card">
+                  <div className="about-icon">
+                    <FaBriefcase />
+                  </div>
+                  <h4>Professional Experience</h4>
+                  <p>
+                    Over <strong>2+ years</strong> of hands-on professional experience across three roles:
+                  </p>
+                  <ul>
+                    <li><strong>Internship</strong> — 3-month intensive internship at <strong>Varda Creatives</strong> (Node.js & Next.js)</li>
+                    <li><strong>Freelancing</strong> — 1+ year building real websites and web apps for various clients independently</li>
+                    <li><strong>Full-Time Employment</strong> — 1 year as a Web Developer at <strong>Motion Age</strong>, working on production-grade projects</li>
+                  </ul>
                 </div>
-                <h4>Professional Experience</h4>
-                <p>
-                  Completed a <strong>3-month intensive internship</strong> at 
-                  <strong> Varda Creatives</strong>, gaining practical experience in:
-                </p>
-                <ul>
-                  <li>Node.js backend development</li>
-                  <li>Next.js framework implementation</li>
-                  <li>Responsive web design</li>
-                  <li>Web performance optimization</li>
-                </ul>
-              </div>
+              </TiltCard>
 
-              <div className="about-card">
-                <div className="about-icon">
-                  <FaTrophy />
+              <TiltCard glowColor="rgba(20,184,166,0.5)">
+                <div className="about-card">
+                  <div className="about-icon">
+                    <FaTrophy />
+                  </div>
+                  <h4>Skills & Abilities</h4>
+                  <p>
+                    Beyond technical skills, I possess:
+                  </p>
+                  <ul>
+                    <li><strong>Team Leadership</strong> from different Project Leading and Hosting Events</li>
+                    <li><strong>Communication Skills</strong> through public interaction</li>
+                    <li><strong>Discipline</strong> from different Volunteering Activities and Sports Hosting</li>
+                    <li><strong>Adaptability</strong> to new ideas and technologies</li>
+                  </ul>
                 </div>
-                <h4>Skills & Abilities</h4>
-                <p>
-                  Beyond technical skills, I possess:
-                </p>
-                <ul>
-                  <li><strong>Team Leadership</strong> from different Project Leading and Hosting Events</li>
-                  <li><strong>Communication Skills</strong> through public interaction</li>
-                  <li><strong>Discipline</strong> from different Volunteering Activities and Sports Hosting</li>
-                  <li><strong>Adaptability</strong> to new ideas and technologies</li>
-                </ul>
-              </div>
+              </TiltCard>
             </div>
 
             <div className="personal-quote">
@@ -79,22 +88,25 @@ export default function About() {
           </div>
 
           <div className="about-stats">
-            <div className="stat-item">
-              <span className="stat-number">3+</span>
-              <span className="stat-label">Projects</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">3</span>
-              <span className="stat-label">Months Internship</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">8+</span>
-              <span className="stat-label">Skills</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">2</span>
-              <span className="stat-label">Languages</span>
-            </div>
+            {[
+              { number: "9+", label: "Projects" },
+              { number: "2+", label: "Years Experience" },
+              { number: "10+", label: "Skills" },
+              { number: "2", label: "Languages" },
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                className="stat-item"
+                initial={{ opacity: 0, y: 30, rotateX: -30 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ delay: i * 0.12, duration: 0.6, type: "spring" }}
+                whileHover={{ scale: 1.1, rotateY: 8 }}
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                <span className="stat-number">{stat.number}</span>
+                <span className="stat-label">{stat.label}</span>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

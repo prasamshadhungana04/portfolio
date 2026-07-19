@@ -1,3 +1,5 @@
+"use client";
+
 import AnimatedSection from "./AnimatedSection";
 import { FaCode, FaDatabase, FaTools, FaUsers } from "react-icons/fa";
 
@@ -48,7 +50,7 @@ export default function Skills() {
 
   return (
     <AnimatedSection>
-      <section id="skills">
+      <section id="skills" className="skills-section-compact">
         <div className="section-header">
           <h2>My Skills</h2>
           <p className="section-subtitle">Technical abilities and personal strengths</p>
@@ -100,12 +102,10 @@ export default function Skills() {
             <div className="interest-category">
               <h4>Personal Interests</h4>
               <div className="interest-tags">
-                <span className="interest-tag">Digital Marketing, </span>
-                <span className="interest-tag">Coding, </span>
-                <span className="interest-tag">Sports Events, </span>
-                <span className="interest-tag">Travel, </span>
-                <span className="interest-tag">Photography, </span>
-                <span className="interest-tag">Interacting with New People</span>
+                <span className="interest-tag">Public Speaking, </span>
+                <span className="interest-tag">Poetry, </span>
+                <span className="interest-tag">Sports (Futsal/Cricket), </span>
+                <span className="interest-tag">Creative Writing</span>
               </div>
             </div>
           </div>
@@ -115,16 +115,75 @@ export default function Skills() {
           <h3>Languages</h3>
           <div className="languages">
             <div className="language-item">
-              <span className="language-name">Nepali-</span>
+              <span className="language-name">Nepali - </span>
               <span className="language-level">Native</span>
             </div>
             <div className="language-item">
-              <span className="language-name">English-</span>
-              <span className="language-level">Professional</span>
+              <span className="language-name">English - </span>
+              <span className="language-level">Fluent</span>
             </div>
           </div>
         </div>
       </section>
+
+      <style jsx>{`
+        .skills-section-compact .section-header {
+          margin-bottom: 1.5rem;
+        }
+        .skills-section-compact .section-header h2 {
+          margin-bottom: 0.25rem;
+        }
+        .skills-section-compact .section-subtitle {
+          margin-top: 0;
+        }
+        .skills-container {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 1rem;
+          margin-bottom: 1.5rem;
+        }
+        .skill-category {
+          margin-bottom: 0;
+        }
+        .category-header {
+          margin-bottom: 0.5rem;
+        }
+        .category-header h3 {
+          margin: 0;
+        }
+        .skills-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        .skill-info {
+          margin-bottom: 0.2rem;
+        }
+        .skill-bar {
+          height: 6px;
+        }
+        .interests-section {
+          margin-bottom: 1rem;
+        }
+        .interests-section h3 {
+          margin-bottom: 0.5rem;
+        }
+        .interests-grid {
+          gap: 1rem;
+        }
+        .interest-category h4 {
+          margin-bottom: 0.25rem;
+        }
+        .interest-tags {
+          gap: 0.2rem;
+        }
+        .languages-section h3 {
+          margin-bottom: 0.25rem;
+        }
+        .languages {
+          gap: 0.75rem;
+        }
+      `}</style>
     </AnimatedSection>
   );
 }

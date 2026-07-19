@@ -23,7 +23,7 @@ export default function Hero() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          IT Student & Junior Web Developer
+          IT Student & Web Developer
         </motion.h3>
 
         <motion.p
@@ -50,6 +50,10 @@ export default function Hero() {
           <div className="highlight">
             <span className="highlight-number">3</span>
             <span className="highlight-text">Months Internship</span>
+          </div>
+          <div className="highlight">
+            <span className="highlight-number">2+</span>
+            <span className="highlight-text">Years Work Experience</span>
           </div>
         </motion.div>
 

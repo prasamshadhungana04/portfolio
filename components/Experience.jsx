@@ -5,6 +5,23 @@ export default function Experience() {
   const experiences = [
     {
       id: 1,
+      year: "2024-Present",
+      title: "Freelance Web Developer",
+      organization: "Self-Employed",
+      icon: <FaBriefcase />,
+      description: "Working independently as a web developer for various clients and real-world projects.",
+      details: [
+        "Designed and developed responsive websites for real clients",
+        "Built e-commerce platforms and business web applications",
+        "Handled project requirements, timelines, and client communication independently",
+        "Integrated modern UI/UX practices across all freelance projects"
+      ],
+      type: "Freelance",
+      duration: "1+ Years"
+    },
+    {
+
+      id: 2,
       year: "2025",
       title: "Web Development Intern",
       organization: "Varda Creatives",
@@ -21,7 +38,31 @@ export default function Experience() {
       certificate: true
     },
     {
-      id: 2,
+
+      id: 3,
+      year: "2025-2026",
+      title: "Web Developer",
+      organization: "Motionage",
+      icon: <FaBriefcase />,
+      description: "A full time Employer as a web developer",
+      details: [
+        "Worked with Node.js for backend development",
+        "Developed various applications using Next.js framework",
+        "Built reusable and maintainable UI components for scalable applications",
+        "Developed cross-browser compatible and mobile-first web applications",
+        "Focused on responsive web layout design",
+        "Implemented performance optimization techniques and many more activities related to deploying, etc."
+      ],
+      type: "Employee",
+      duration: "1 year",
+      certificate: true
+    },
+
+
+
+
+    {
+      id: 4,
       year: "2022-Present",
       title: "Bachelor of IT Student",
       organization: "Himalayan Whitehouse International College",
@@ -35,23 +76,9 @@ export default function Experience() {
       type: "education",
       duration: "Ongoing"
     },
+
     {
-      id: 3,
-      year: "2024",
-      title: "Web Development Internship",
-      organization: "Varda Creatives",
-      icon: <FaFutbol />,
-      description: "Completed 3-month internship with good exposure to teamwork and discipline",
-      details: [
-        "Developed teamwork and leadership skills",
-        "Enhanced public interaction, communication skills and discipline",
-        "Learned to adapt to new ideas and technologies"
-      ],
-      type: "training",
-      duration: "3 months"
-    },
-    {
-      id: 4,
+      id: 5,
       year: "Ongoing",
       title: "Helped in Real World Projects and Events",
       organization: "International Taekwondo Championships",
@@ -92,14 +119,16 @@ export default function Experience() {
                     <div className="timeline-duration">{exp.duration} • {exp.type}</div>
                   </div>
                 </div>
-                
+
                 <p className="timeline-description">{exp.description}</p>
-                
-                <ul className="timeline-details">
-                  {exp.details.map((detail, i) => (
-                    <li key={i}>{detail}</li>
-                  ))}
-                </ul>
+
+                {exp.details && (
+                  <ul className="timeline-details">
+                    {exp.details.map((detail, i) => (
+                      <li key={i}>{detail}</li>
+                    ))}
+                  </ul>
+                )}
 
                 {exp.certificate && (
                   <div className="certificate-badge">
@@ -115,8 +144,8 @@ export default function Experience() {
           <h3>Volunteer & Leadership Experience</h3>
           <div className="volunteer-content">
             <p>
-              I have actively participated in volunteer activities related to software designing campaigns 
-              and website development. My leadership roles in clubs and sports teams have helped me develop 
+              I have actively participated in volunteer activities related to software designing campaigns
+              and website development. My leadership roles in clubs and sports teams have helped me develop
               strong organizational and team management skills.
             </p>
             <ul>
